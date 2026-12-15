@@ -14,21 +14,18 @@
         </a>
 
         <div class="space-x-4 flex items-center mt-2 sm:mt-0">
-            <a href="{{ route('katalog') }}" class="hover:underline {{ request()->routeIs('katalog') ? 'font-bold underline' : '' }}">
+            <a href="{{ route('katalog') }}" class="hover:underline {{ request()->routeIs('katalog') || request()->routeIs('zarizeni.show') ? 'font-bold underline' : '' }}">
                 Katalog
-            </a>
-            <a href="{{ route('detail') }}" class="hover:underline {{ request()->routeIs('detail') ? 'font-bold underline' : '' }}">
-                Karta zařízení
             </a>
 
             @if(auth()->user()->role !== 'spravce')
-                <a href="{{ route('rezervace') }}" class="hover:underline {{ request()->routeIs('rezervace') ? 'font-bold underline' : '' }}">
+                <a href="{{ route('rezervace.create') }}" class="hover:underline {{ request()->routeIs('rezervace.*') ? 'font-bold underline' : '' }}">
                     Moje rezervace
                 </a>
             @endif
 
             @if(auth()->user()->role === 'spravce')
-                <a href="{{ route('admin') }}" class="bg-blue-800 px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-blue-900 transition {{ request()->routeIs('admin') ? 'ring-2 ring-white' : '' }}">
+                <a href="{{ route('admin.index') }}" class="bg-blue-800 px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-blue-900 transition {{ request()->routeIs('admin.*') ? 'ring-2 ring-white' : '' }}">
                     Přehled pro správce
                 </a>
             @endif
@@ -46,7 +43,16 @@
         </div>
     </nav>
 
-    <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    @isset($header)
+        <header class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+                {{ $header }}
+            </div>
+        </header>
+    @endisset
+
+    <main class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+        {{ $slot ?? '' }}
         @yield('content')
     </main>
 
